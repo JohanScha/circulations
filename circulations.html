@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circulations</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 10px; }
+    #carte { height: 450px; }
+    footer { font-size: 0.8em; word-break: break-all; }
+    @media (max-width: 600px) {
+        #carte { height: 300px; }
+    }
+</style>
+</head>
+<body>
+<h1>Circulations</h1>
+<p id="position"></p>
+
+<h2>Météo</h2>
+<p id="meteo"></p>
+
+<h2>Qualité de l'air</h2>
+<p id="air"></p>
+
+<h2>Vélos</h2>
+<p id="velos"></p>
+<div id="carte"></div>
+
+<footer>
+    <h2>Sources</h2>
+    <p><a href="https://ipapi.co/json/">https://ipapi.co/json/</a></p>
+    <p><a id="lienMeteo" href="#"></a></p>
+    <p><a id="lienAir" href="https://services3.arcgis.com/Is0UwT37raQYl9Jj/arcgis/rest/services/ind_grandest/FeatureServer/0/query?where=lib_zone%3D%27Nancy%27&amp;outFields=date_ech,lib_qual&amp;orderByFields=date_ech+DESC&amp;resultRecordCount=5&amp;f=pjson">https://services3.arcgis.com/Is0UwT37raQYl9Jj/arcgis/rest/services/ind_grandest/FeatureServer/0/query?where=lib_zone%3D%27Nancy%27&amp;outFields=date_ech,lib_qual&amp;orderByFields=date_ech+DESC&amp;resultRecordCount=5&amp;f=pjson</a></p>
+    <p><a id="lienStations" href="https://api.cyclocity.fr/contracts/nancy/gbfs/station_information.json">https://api.cyclocity.fr/contracts/nancy/gbfs/station_information.json</a></p>
+    <p><a id="lienStatus" href="https://api.cyclocity.fr/contracts/nancy/gbfs/station_status.json">https://api.cyclocity.fr/contracts/nancy/gbfs/station_status.json</a></p>
+    <p>Dépôt git : <a href="https://github.com/JohanScha/circulations">https://github.com/JohanScha/circulations</a></p>
+</footer>
+
+<script src="circulations.js"></script>
+</body>
+</html>
